@@ -93,3 +93,13 @@ Any LIKWID performance group.
 
 ### `lustre_write_bw`
 
+### `lustre_read_requests`
+
+### `lustre_write_requests`
+
+### `lustre_open/close_events`
+
+### `lustre_fsync`
+
+### `lustre_create`
+
