@@ -17,3 +17,28 @@ The elementary metrics always required represent the resource utilisation of a j
 *  **Network Utilization**: Utilization of Network interfaces (Events/s and MB/s)
 *  **File IO**: Parallel file IO (Events/s and MB/s)
 
+## Basic metric list
+
+### cpi
+
+**Description**:
+
+**Pitfalls**:
+
+**Data source**:
+
+### cpu_load
+
+### mem_used
+
+### mem_bw
+
+### flops_any
+
+### network_bw
+
+### fileIO_bw
+
+### power
+
+## Extended metric list
