@@ -4,7 +4,7 @@ A central aspect of a performance monitoring tool is which metrics are suitable 
 
 * Identify pathological or poorly running jobs
 * Provide metrics about the quantitative efficiency of a job
-* Give pointers for a performance analyst or code developer on further optimisation activities
+* Give pointers for a performance analyst or code developer for further steps
 
 Performance metrics are quantifying resource utilisation or simply represent events.
 
