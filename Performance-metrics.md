@@ -6,7 +6,7 @@ A central aspect of a performance monitoring tool is which metrics are suitable 
 * Provide metrics about the quantitative efficiency of a job
 * Give pointers for a performance analyst or code developer for further steps
 
-Performance metrics are quantifying resource utilisation or simply represent events.
+Performance metrics are quantifying resource utilisation or simply represent events. In the follwoing we will denote the data source of an event ot metric as HPM for hardware performance monitoring and KFS for kernel file system.
 
 # Metrics
 
@@ -22,23 +22,38 @@ The elementary metrics always required represent the resource utilisation of a j
 ### `cpi`
 
 **Description**:
+Cycles per instruction (CPI) is a derived metric computed from the HPM events `core cycles`/`total instructions`. CPI indicates how well a processor core executes instructions and is a metric for the efficiency of instruction level parallelism (ILP).
+
+**Pitfalls**:
+Care must be taken to deal with inactive cores. It is important to document which cycle counter was used as the core may overclock, which is not reflected in some counters. Only makes really sense on a per core basis.
+
+**Data source**: `HPM`
+Any LIKWID performance group.
+
+### `cpu_load`
+
+**Description**:
+
+**Pitfalls**:
+
+**Data source**: `KFS`
+
+### `mem_used`
+
+**Description**:
 
 **Pitfalls**:
 
 **Data source**:
 
-### cpu_load
+### `mem_bw`
 
-### mem_used
+### `flops_any`
 
-### mem_bw
+### `network_bw`
 
-### flops_any
+### `fileIO_bw`
 
-### network_bw
-
-### fileIO_bw
-
-### power
+### `power`
 
 ## Extended metric list
