@@ -19,16 +19,7 @@ The elementary metrics always required represent the resource utilisation of a j
 
 ## Basic metric list
 
-### `cpi_avg`
 
-**Description**:
-Cycles per instruction (CPI) is a derived metric computed from the HPM events `core cycles`/`total instructions`. CPI indicates how well a processor core executes instructions and is a metric for the efficiency of instruction level parallelism (ILP).
-
-**Pitfalls**:
-Care must be taken to deal with inactive cores. It is important to document which cycle counter was used as the core may overclock, which is not reflected in some counters. Only makes really sense on a per core basis. For averages only cores executing instructions are taken into account.
-
-**Data source**: `HPM`
-Any LIKWID performance group.
 
 ### `cpu_load`
 
@@ -80,6 +71,17 @@ Any LIKWID performance group.
 
 
 ## Extended metric list
+
+### `cpi_avg`
+
+**Description**:
+Cycles per instruction (CPI) is a derived metric computed from the HPM events `core cycles`/`total instructions`. CPI indicates how well a processor core executes instructions and is a metric for the efficiency of instruction level parallelism (ILP).
+
+**Pitfalls**:
+Care must be taken to deal with inactive cores. It is important to document which cycle counter was used as the core may overclock, which is not reflected in some counters. Only makes really sense on a per core basis. For averages only cores executing instructions are taken into account.
+
+**Data source**: `HPM`
+Any LIKWID performance group.
 
 ### `total_power`
 
