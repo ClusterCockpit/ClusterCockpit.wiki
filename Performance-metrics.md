@@ -81,13 +81,23 @@ Any LIKWID performance group.
 
 ## Extended metric list
 
-### `power`
+### `total_power`
 
 **Description**:
 
 **Pitfalls**:
 
 **Data source**:
+
+### `clock_speed`
+
+### `flops_sp`
+
+### `flops_dp`
+
+### `eth_read_bw`
+
+### `eth_write_bw`
 
 ### `lustre_read_bw`
 
@@ -102,4 +112,3 @@ Any LIKWID performance group.
 ### `lustre_fsync`
 
 ### `lustre_create`
-
