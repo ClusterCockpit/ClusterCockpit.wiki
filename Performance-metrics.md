@@ -19,7 +19,7 @@ The elementary metrics always required represent the resource utilisation of a j
 
 ## Basic metric list
 
-### `cpi`
+### `cpi_avg`
 
 **Description**:
 Cycles per instruction (CPI) is a derived metric computed from the HPM events `core cycles`/`total instructions`. CPI indicates how well a processor core executes instructions and is a metric for the efficiency of instruction level parallelism (ILP).
