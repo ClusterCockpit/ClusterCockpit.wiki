@@ -48,12 +48,48 @@ Any LIKWID performance group.
 
 ### `mem_bw`
 
+**Description**:
+
+**Pitfalls**:
+
+**Data source**:
+
 ### `flops_any`
+
+**Description**:
+
+**Pitfalls**:
+
+**Data source**:
 
 ### `network_bw`
 
+**Description**:
+
+**Pitfalls**:
+
+**Data source**:
+
 ### `fileIO_bw`
+
+**Description**:
+
+**Pitfalls**:
+
+**Data source**:
+
+
+## Extended metric list
 
 ### `power`
 
-## Extended metric list
+**Description**:
+
+**Pitfalls**:
+
+**Data source**:
+
+### `lustre_read_bw`
+
+### `lustre_write_bw`
+
