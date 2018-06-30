@@ -19,7 +19,7 @@ The elementary metrics always required represent the resource utilisation of a j
 
 ## Basic metric list
 
-### cpi
+### `cpi`
 
 **Description**:
 
