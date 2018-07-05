@@ -1,4 +1,4 @@
-The web application offers multiple command line scripts for management tasks. Commands are classified in namespaces. Symfony and also other components (as e.g. the doctrine ORM) make extensive use of console commands. The commands specific for ClusterCockpit are grouped the `app` namespace.
+The web application offers multiple command line scripts for management tasks. Commands are classified in namespaces. Symfony and also other components (as e.g. the doctrine ORM) make extensive use of console commands. The commands specific for ClusterCockpit are grouped in the `app` namespace.
 
 You can get a list of all console commands by executing (from the root of your Symfony project):
 
