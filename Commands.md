@@ -16,8 +16,8 @@ php bin/console help  app:user
 
 Currently the following command are available:
 
-* `app:job:severity`                     Rebuild job severity metric
+* `app:job:severity`                     [[Rebuild job severity|cmd-job-severity]]
 * `app:job:stat`                         [[Compute and store job averages|cmd-job-stat]] 
-* `app:job:cache`                        Manage job cache
-* `app:job:export`                       Export a job to disk
-* `app:user`                             Add and manage User accounts
+* `app:job:cache`                        [[Manage job cache|cmd-job-cache]]
+* `app:job:export`                       [[Export a job to disk|cmd-job-export]]
+* `app:user`                             [[Manage User accounts|cmd-job-user]]
