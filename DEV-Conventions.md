@@ -1,0 +1,25 @@
+## Standard workflow
+
+The workflow within ClusterCockpit is to:
+
+1. Either search for one specific job or an array of jobs matching a job search
+2. Check the Job cache and if necessary get the profiling data as well as statistic aggregates
+3. Depending on the workflow mode generate the plot jsons (e.g. for Plotly)
+3. After this step the Job objects contain all data required for further processing
+
+## Workflow modes
+
+
+
+## Job cache
+
+
+## Metric lists
+
+Metric lists are defined for every cluster. A metric list is a subset of all available metrics. It may correspond to a workflow mode or be used for additional functionality.
+
+Currently the following list names are used:
+
+* ```view```: Metrics shown in a single job view
+* ```list```: Metrics shown in job lists
+* ```stat```: Metrics for which aggregate statistics is build. Used e.g. for sorting jobs or sortable node tables.
