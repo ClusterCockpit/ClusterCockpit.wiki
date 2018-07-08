@@ -10,7 +10,8 @@ It provides repositories searching for jobs and repositories querying for metric
 Main services are:
 * **JobCache**: Implements to check, build and drop metric and statistics data cache. Initializes final job objects.
 * **PlotGenerator**: Preprocesses data and builds plots.
-* **TimeseriesHelper**: Provides routines for downsampling data and scaling time durations to different units. 
+* **TimeseriesHelper**: Provides routines for downsampling data and scaling time durations to different units.
+* **Configuration**: Central configuration object holding config keys. This is still work in progress. 
 
 The plotting backend can be exchanged, still currently only plotly is fully implemented and tested. The colormap used for line plots can be configured. At the moment three types of plots are supported: line plots, scatter plots and polar plots.
  
