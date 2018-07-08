@@ -11,4 +11,6 @@ The main services are:
 * **PlotGenerator**: Preprocesses data and builds plots.
 * **TimeseriesHelper**: Provides routines for downsampling data and scaling time durations to different units. 
 
+The plotting backend can be exchanged, still currently only plotly is fully implemented and tested. The colormap used for line plots can be configured. At the moment three types of plots are supported: line plots, scatter plots and polar plots.
+ 
 ![Software Structure](img/ClusterCockpit.png)
