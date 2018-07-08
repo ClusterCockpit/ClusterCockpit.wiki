@@ -1,6 +1,6 @@
-## Standard workflow
+## Workflow
 
-The workflow within ClusterCockpit is to:
+The usual workflow is:
 
 1. Either search for one specific job or an array of jobs matching a job search
 2. Check the Job cache and if necessary get the profiling data as well as statistic aggregates
