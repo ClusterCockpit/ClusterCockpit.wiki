@@ -2,7 +2,7 @@ ClusterCockpit builds on Symfony and therefore sticks to the MVC architecture se
 
 ClusterCockpit provides three external user interfaces:
 * Web interface (```./src/Controller```)
-* REST Api (```./src/Controller/API```
+* REST Api (```./src/Controller/API```)
 * CLI commands (```./src/Command```)
 
 It provides repositories searching for jobs and repositories querying for metric data. For metric data currently only the Doctrine backend using a table in the default SQL repository is supported. Other metric data backends are planned and currently developed: Separate SQL table, InfluxDB.
