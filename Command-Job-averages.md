@@ -4,7 +4,7 @@ This command computes job averages for the all metrics in the stat metric list. 
 
 ## Options
 
-As with any command you get its options by executing the following command from ClusterCockpit root directory:
+As with any command you get options by executing the following command from the ClusterCockpit root directory:
 ```
 php bin/console help  app:job:avg
 ```
