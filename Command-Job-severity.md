@@ -18,10 +18,10 @@ php bin/console app:job:severity -r
 
 To compute and store job averages for finished jobs in the current running month.
 ```
-php bin/console app:job: severity
+php bin/console app:job:severity
 ```
 
 To compute and store job averages for finished jobs in a specific month execute (YYYY-MM):
 ```
-php bin/console app:job: severity 2018-03
+php bin/console app:job:severity 2018-03
 ```
