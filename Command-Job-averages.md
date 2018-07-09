@@ -22,7 +22,7 @@ To compute and store job averages for finished jobs in the current running month
 php bin/console app:job:avg
 ```
 
-To compute and store job averages for finished jobs in a specific running month execute (YYYY-MM):
+To compute and store job averages for finished jobs in a specific month execute (YYYY-MM):
 ```
 php bin/console app:job:avg 2018-03
 ```
