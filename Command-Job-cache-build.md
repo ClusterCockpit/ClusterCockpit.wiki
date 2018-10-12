@@ -14,7 +14,7 @@ The work for preparing the profiling data for a job scales with:
  * the number of metrics used
  * the time frequency of the metric data
 
-Therefore a threshold is used that quantifies the total of the product of above quantities.
+A threshold is used that quantifies the total of the product of above quantities. Only jobs above this threshold will be cached.
 
 ## Options
 
