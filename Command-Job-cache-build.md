@@ -1,6 +1,6 @@
 ## Description
 
-To lower the response tim a job profile cache is used. It is recommended to cache all large jobs. 
+To lower the response time ClusterCockpit uses a job profile cache. 
 
 ## Background
 
