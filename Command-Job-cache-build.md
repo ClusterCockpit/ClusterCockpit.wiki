@@ -12,7 +12,7 @@ The [caching component](https://symfony.com/doc/current/components/cache.html) i
 
 As with any command you get options by executing the following command from the ClusterCockpit root directory:
 ```
-php bin/console help  app:job:cache
+php bin/console help  app:jobcache:build
 ```
 
 ## Usage
@@ -31,3 +31,5 @@ To compute and store job averages for finished jobs in a specific month execute 
 ```
 php bin/console app:job:avg 2018-03
 ```
+
+## Related commands
