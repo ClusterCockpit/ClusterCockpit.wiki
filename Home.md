@@ -1,9 +1,9 @@
-Hopefully you managed to get the web interface up and running. Next step ist to
-configure the required data sources to make it useful.
+Hopefully you managed to get the web interface up and running. Next you need to
+configure the required data sources to make it actually useful.
 
 ClusterCockpit requires the following data sources:
 
-* [[Cluster meta information|Datasource cluster]] including node list
+* [[Cluster meta information|Datasource cluster]] including node list and metric information
 * [[User data|Datasource user]]
 * [[Node metric data|Datasource cluster]]
 
