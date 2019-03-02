@@ -1,5 +1,7 @@
 It is assumed you are in the default view of the JobMonitoring app.
 
+## Add cluster
+
 The first step is to add a cluster to your setup:
 1. Press on the Settings entry in the top menu. You should see the Configuration view now.
 2. Press the + button besides the Clusters entry (lowest item) in the left sidebar. You should see the Create Cluster form now.
@@ -18,6 +20,8 @@ The first step is to add a cluster to your setup:
 * **stat**: Metrics shown in the node statistics table
 * **sort**: Metrics you want to use as sortable columns in job lists
 
+## Setup metric lists
+
 Every list must at least contain the metrics `flops_any` and `mem_bw`, where `flops_any` are accumulated flops with DP flop rates upscaled to SP flop rates.
 
 We recommend to use the following six metrics for **list**. All metrics are for node level. Support for single core metrics will be added in a future release:
@@ -28,3 +32,4 @@ We recommend to use the following six metrics for **list**. All metrics are for 
 * `ib_bw`: total infiniband/omnipath bandwidth
 * `lustre_bw`: total lustre filesystem bandwidth
 
+## Add metric to metric list
