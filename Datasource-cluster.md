@@ -12,7 +12,7 @@ The first step is to add a cluster to your setup:
 * **Flop rate simd**: Node level flop rate for vectorized simd code (integer, Unit GF/s). Needed for roofline plots.
 * **Memory bandwidth**: Node level maximum memory bandwidth (integer, Unit GB/s). Needed for roofline plots.
 * **Node list**: You can upload a file to import the node list for your cluster. Supported is the output of `pbsnodes -a` for systems using a pbs based scheduler or `sinfo -N -l` for slurm based systems. Pipe the output of those commands into a file and upload the text file.
-4. Finally press Save changes. You should see the list of configured clusters next.
+4. Finally press _Save changes_. You should see the list of configured clusters next.
 5. Now press the green edit button for the cluster just created. You should see the same form with the values you just entered.
 6. Next you need to setup the metric lists for the following views:
 * **list**: Metrics shown in job lists
@@ -36,7 +36,7 @@ We recommend to use the following six metrics for **list**. All metrics are for 
 
 To add a metric to a list you need to:
 
-1. Press the Add new entry button below list.
+1. Press the _Add new entry_ button below list.
 2. Fill out all form fields:
 * **Position**: At which position should the metric be displayed within the list
 * **Slot**: (deprecated) Slot in MySQL metric table. Will be removed in future release. Enter 0 if using InfluxDB as metric backend.
@@ -48,6 +48,8 @@ To add a metric to a list you need to:
 * **Normal**: Threshold indicating that a value above it is regarded as good. (float)
 * **Caution**: Threshold indicating that a value below is regarded as acceptable but not good. (float)
 * **Alert**: Threshold indicating that a value below is regarded as not acceptable. (float)
+3. Press the green _Append_ button.
+4. When finished with editing the metric lists you have to upload the changes to the server by pressing the green _Save changes_ button at the top. Otherwise your changes will be lost! 
 
 The threshold values (peak, normal, caution and alert) are used for the severity calculation, automated tagging scripts and background coloring of plots (yellow for job avg value below caution and red for job avg value below alert).
 
