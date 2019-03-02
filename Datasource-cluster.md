@@ -18,4 +18,13 @@ The first step is to add a cluster to your setup:
 * **stat**: Metrics shown in the node statistics table
 * **sort**: Metrics you want to use as sortable columns in job lists
 
-Every list must at least contain the metrics `flops_any` and `mem_bw`.
+Every list must at least contain the metrics `flops_any` and `mem_bw`, where `flops_any` are accumulated flops with DP flop rates upscaled to SP flop rates.
+
+We recommend to use the following six metrics for **list**. All metrics are for node level. Support for single core metrics will be added in a future release:
+* `cpu_load`: avg load
+* `mem_used`: memory capacity used
+* `mem_bw`: memory bandwidth
+* `flops_any`: flop rate with DP flops scaled up to SP flops
+* `ib_bw`: total infiniband/omnipath bandwidth
+* `lustre_bw`: total lustre filesystem bandwidth
+
