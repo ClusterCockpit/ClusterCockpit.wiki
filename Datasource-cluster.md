@@ -49,5 +49,5 @@ To add a metric to a list you need to:
 * **Caution**: Threshold indicating that a value below is regarded as acceptable but not good. (float)
 * **Alert**: Threshold indicating that a value below is regarded as not acceptable. (float)
 
-The threshold values (peak, normal, caution and alert) are used for the severity calculation, automated tagging scripts and background coloring of plots (yellow for avg value below caution and red for avg value below alert).
+The threshold values (peak, normal, caution and alert) are used for the severity calculation, automated tagging scripts and background coloring of plots (yellow for job avg value below caution and red for job avg value below alert).
 
