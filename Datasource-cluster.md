@@ -22,7 +22,7 @@ The first step is to add a cluster to your setup:
 
 ## Setup metric lists
 
-Every list must at least contain the metrics `flops_any` and `mem_bw`, where `flops_any` are accumulated flops with DP flop rates upscaled to SP flop rates.
+Every list **must** at least contain the metrics `flops_any` and `mem_bw`, where `flops_any` are accumulated flops with DP flop rates upscaled to SP flop rates.
 
 We recommend to use the following six metrics for **list**. All metrics are for node level. Support for single core metrics will be added in a future release:
 * `cpu_load`: avg load
