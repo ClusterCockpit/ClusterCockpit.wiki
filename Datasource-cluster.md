@@ -33,3 +33,21 @@ We recommend to use the following six metrics for **list**. All metrics are for 
 * `lustre_bw`: total lustre filesystem bandwidth
 
 ## Add metric to metric list
+
+To add a metric to a list you need to:
+
+1. Press the Add new entry button below list.
+2. Fill out all form fields:
+* **Position**: At which position should the metric be displayed within the list
+* **Slot**: (deprecated) Slot in MySQL metric table. Will be removed in future release. Enter 0 if using InfluxDB as metric backend.
+* **Measurement**: The measurement in which the metric is stored in InfluxDB. (string)
+* **Name**: The name of the metric. This has to be the field name of the metric in InfluxDB. (string)
+* **Unit**: The unit as string. Used in plot axis labels. (string)
+* **Scale**: A scaling factor if the metric is stored in another unit. (float)
+* **Peak**: Highest value possible for this metric. (float)
+* **Normal**: Threshold indicating that a value above it is regarded as good. (float)
+* **Caution**: Threshold indicating that a value below is regarded as acceptable but not good. (float)
+* **Alert**: Threshold indicating that a value below is regarded as not acceptable. (float)
+
+The threshold values (peak, normal, caution and alert) are used for the severity calculation, automated tagging scripts and background coloring of plots (yellow for avg value below caution and red for avg value below alert).
+
