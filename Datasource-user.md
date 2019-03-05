@@ -1,4 +1,4 @@
 ClusterCockpit employs a User table which contains the account infos for ClusterCockpit users as well as user accounts used on the HPC center. ClusterCockpit users are added or changed from the command line or the _Users_ entry in the left sidebar of the Configuration view. User accounts have to be synced. You may sync your user account infos using a script, e.g. by importing the information from a `passwd` file. ClusterCockpit also offers to sync the users from a ldap directory. This functionality is part of the `app:cron` command.
 
-The table schema for the user table is visible in the [User Entity class](/src/Entity/User.php).
+The table schema for the user table is visible in the [User Entity class](../src/Entity/User.php).
       
