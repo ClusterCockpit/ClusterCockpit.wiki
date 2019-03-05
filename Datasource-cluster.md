@@ -49,7 +49,7 @@ To add a metric to a list you need to:
 * **Caution**: Threshold indicating that a value below is regarded as acceptable but not good. (float)
 * **Alert**: Threshold indicating that a value below is regarded as not acceptable. (float)
 3. Press the green _Append_ button.
-4. When finished with editing the metric lists you have to upload the changes to the server by pressing the green _Save changes_ button at the top. Otherwise your changes will be lost! 
+4. When finished with editing the metric lists you have to upload the changes to the server by pressing the green _Save changes_ button at the top. **Otherwise your changes will be lost!** 
 
 The threshold values (peak, normal, caution and alert) are used for the severity calculation, automated tagging scripts and background coloring of plots (yellow for job avg value below caution and red for job avg value below alert).
 
