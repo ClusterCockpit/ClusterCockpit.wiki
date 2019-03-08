@@ -4,6 +4,6 @@ The table schema for the user table is visible in the [User Entity class](../blo
 
 To import system users from a passwd file use the following command:
 ```
-php bin/console  app:cron importUsers -f ~/passwd.txt
+$ php bin/console  app:cron importUsers -f ~/passwd.txt
 ```
       
