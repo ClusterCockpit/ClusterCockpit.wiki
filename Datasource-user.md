@@ -2,6 +2,8 @@ ClusterCockpit employs a User table which contains the account infos for Cluster
 
 The table schema for the user table is visible in the [User Entity class](../blob/master/src/Entity/User.php).
 
+ClusterCockpit requires to set a email address for every user. This may used send automated emails to user but is currently not used yet. On user imports the email address is generated from the userId and a base address configured in the settings (Settings->Sidebar:Options:General).  
+
 To import system users from a passwd file use the following command:
 ```
 php bin/console  app:cron importUsers -f ~/passwd.txt
