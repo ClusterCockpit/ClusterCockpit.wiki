@@ -5,6 +5,6 @@ ClusterCockpit requires the following data sources:
 
 * [[Cluster meta information|Datasource cluster]] including node list and metric information
 * [[User data|Datasource user]]
-* [[Node metric data|Datasource cluster]]
+* [[Node metric data|Datasource metric]]
 
 
