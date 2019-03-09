@@ -4,7 +4,7 @@ The table schema for the user table is visible in the [User Entity class](../blo
 
 ## Configure email base address
 
-ClusterCockpit requires to set a email address for every user. This may used send automated emails to user but is currently not used yet. On user imports the email address is generated from the userId and a base address configured in settings (Settings->Sidebar:Options:General).  
+ClusterCockpit requires to set a email address for every user. This may be used to send automated emails to users but is currently not active yet. On user imports the email address is generated from the userId and a base address configured in settings (Settings->Sidebar:Options:General).  
 
 ## Import users from passwd file
 
