@@ -15,3 +15,29 @@ php bin/console  app:cron importUsers -f ~/passwd.txt
 
 ## Import users from ldap
 
+To sync users from a ldap directory you need to configure the required configuration keys for ldap in Settings/Options/Ldap. The password must be set as environment variable `LDAP_PW` (you may use the .env file for that).
+
+To verify that ldap access is setup correctly use the `app:user:ldap` command which dumps the raw ldap query:
+
+```
+php bin/console app:user:ldap
+```
+
+For regular syncing of users use the `syncUsers` task with the `app:cron` command:
+
+```
+php bin/console  app:cron syncUsers
+```
+
+Here is an example how to run this from a cron job in a production environment:
+
+```
+# Edit this file to introduce tasks to be run by cron.
+APP_ENV=prod
+APP_SECRET=<YOUR SECRET>
+DATABASE_URL=mysql://symfony:<SQL PASSWORD>@127.0.0.1:3306/ClusterCockpit
+LDAP_PW=<LDAP PASSWORD>
+
+# m h  dom mon dow   command
+php <FULL PATH>/ClusterCockpit/bin/console app:cron syncUsers >><FULL PATH TO LOG>/log/monitoring-error.log  2>&1
+```
