@@ -18,6 +18,10 @@ The format for posting a job is illustrated in the following example. The job sc
    "job_script" : "#!/bin/bash -l\n#\n# allocate 16 nodes (64 CPUs) for 6 hours\n#PBS -l nodes=16:ppn=4,walltime=06:00:00\n#\n# job name \n#PBS -N Sparsejob_33\n#\n# stdout and stderr files\n#PBS -o job33.out -e job33.err\n#\n# first non-empty non-comment line ends PBS options\n\n# jobs always start in $HOME -\n# change to a temporary job directory on $FASTTMP\nmkdir ${FASTTMP}/$PBS_JOBID\ncd ${FASTTMP}/$PBS_JOBID\n# copy input file from location where job was submitted\ncp ${PBS_O_WORKDIR}/inputfile .\n\n# run\nmpirun ${HOME}/bin/a.out -i inputfile -o outputfile\n\n# save output on parallel file system\nmkdir -p ${FASTTMP}/output/$PBS_JOBID\ncp outputfile ${FASTTMP}/output/$PBS_JOBID\ncd \n# get rid of the temporary job dir\nrm -rf ${FASTTMP}/$PBS_JOBID\n",
    "cluster_id" : "emmy",
    "job_id" : "896323.eadm",
+   "tags" : [
+      "application:Gromacs",
+      "project:CH234",
+   ],
    "nodes" : [
       "e1102",
       "e1108",
