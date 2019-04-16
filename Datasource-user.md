@@ -8,7 +8,7 @@ ClusterCockpit requires to set a email address for every user. This may be used 
 
 ## Import users from passwd file
 
-To import system users from a passwd file use the following command:
+To import system users from a passwd file use the following command (remove non HPC accounts from the file before import):
 ```
 php bin/console  app:cron importUsers -f ~/passwd.txt
 ```
