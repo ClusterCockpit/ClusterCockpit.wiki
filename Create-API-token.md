@@ -1,7 +1,7 @@
 ClusterCockpit has two types of REST APIs: prefixed with ```api``` to be used by external entities outside the web frontend, and prefixed with ```web``` for usage from within the web frontend.
 The authentication for the ```web``` API is managed by the form based user login PHP session.
 For the ```api``` REST API you have to create so called API tokens that are passed in the HTML ```X-AUTH-TOKEN``` header to authenticate.
-For security it is critical that you only use https on your wen server!
+For security it is critical that you only use https on your web server!
 
 The following steps are required to create a API token:
 1. Go to Settings. Click Users below AccessControl. 
