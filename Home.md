@@ -7,4 +7,8 @@ ClusterCockpit requires the following data sources:
 * [[User data|Datasource user]]
 * [[Node metric data|Datasource metric]]
 
+Common tasks:
+* [[Create API token]]
+
+
 
