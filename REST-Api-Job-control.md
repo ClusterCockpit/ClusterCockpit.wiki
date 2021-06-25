@@ -1,13 +1,75 @@
-ClusterCockpit offers a REST Api to add jobs and profiling data. The Api is secured using generated Api keys. The api key is set in the request header 'apikey'. For correct function of the endpoint the client has to correctly setup the format negotiation in the header of the request. The following header entries must be set (using an example apikey):
+ClusterCockpit offers a REST Api to add jobs and profiling data. 
+
+## Authentication
+The Api is secured using generated Api keys. The api key is set in the request header 'apikey'. For correct function of the endpoint the client has to correctly setup the format negotiation in the header of the request. The following header entries must be set (using an example apikey):
 
 * `Accept=application/json`
 * `Content-Type=application/json`
 * `apikey=3b8b63207da9ec584a3ba15e8a1698e471c1642c`
 
-Currently the following endpoints are available:
+Api keys can be created in the configuration panel and are associated with a user. It is recommended to create a dedicated API use that has just the API role.
 
-* `[POST]  /api/jobs`: Add new job to the live job list. All job parameters are specified as content in json format. On success (return code 200) the endpoint returns a access key for this job.
-* `[PATCH]  /api/jobs/{id}?stop_time=<stoptime>`: Close the job with access key `id`. The stop time of the job is specified as request parameter in unix epoch time.
+## REST API for Job meta information
+
+### Start job
+
+`[POST]  /api/jobs/start_job/`: Create a new job entry. All job parameters are specified as  json+ld payload. 
+
+Example request body (application/json):
+```
+{
+  "jobId": "string",
+  "userId": "string",
+  "clusterId": "string",
+  "numNodes": 0,
+  "startTime": 0,
+  "duration": 0,
+  "nodeList": "string",
+  "isRunning": true,
+  "jobScript": "string",
+  "projectId": "noProject",
+  "tags": [
+    "string"
+  ]
+}
+```
+
+Supported responses:
+* Code `201`: Job resource created
+Response body (application/json):
+```
+{
+  "id": 0,
+  "jobId": "string",
+  "userId": "string",
+  "clusterId": "string",
+  "numNodes": 0,
+  "startTime": 0,
+  "duration": 0,
+  "nodeList": "string",
+  "tags": [
+    {
+      "name": "string",
+      "type": "string"
+    }
+  ]
+}
+```
+
+* Code `400`: Invalid input
+* Code `422`: Unprocessable entity
+
+### Stop job
+
+* `[PATCH]  /api/jobs/stop_job/{JobId}`: Stop the job. The stop time of the job is specified as request body in unix epoch time.
+
+Example request body (application/merge-patch+json):
+```
+{
+  "stopTime": 1624624175
+}
+```
+
 
 ## JSON format for posting a job
 
