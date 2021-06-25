@@ -1,5 +1,5 @@
 ClusterCockpit offers a REST Api to add jobs data.
-In the `develop` branch a API documentation and web-based API interface is available at http://localhost/api/docs.
+In the `develop` branch a API documentation and web-based API test interface is available at http://localhost/api/docs.
 
 ## Authentication
 The Api is secured using generated Api keys. The api key is set in the request header 'apikey'. For correct function of the endpoint the client has to correctly setup the format negotiation in the header of the request. The following header entries must be set (using an example apikey):
