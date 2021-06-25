@@ -60,6 +60,7 @@ nodeList  string   The node list of the job. Nodes are separated by | character.
 isRunning boolean. Job is currently running. Required.
 jobScript string nullable: true The job script of the job. Optional.
 projectId string   Project Id of Job. Optional.
+```
 
 ### Stop job
 
