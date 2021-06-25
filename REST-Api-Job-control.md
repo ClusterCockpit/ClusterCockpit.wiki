@@ -18,7 +18,7 @@ Api keys can be created in the configuration panel and are associated with a use
 Example request body (application/json):
 ```
 {
-  "jobId": "12323134",
+  "jobId": 12323134,
   "userId": "user34",
   "clusterId": "titan",
   "numNodes": 2,
@@ -36,7 +36,7 @@ Response body (application/json):
 ```
 {
   "id": 0,
-  "jobId": "12323134",
+  "jobId": 12323134,
   "userId": "user34",
   "clusterId": "titan",
   "numNodes": 2,
@@ -59,32 +59,20 @@ Example request body (application/merge-patch+json):
   "stopTime": 1624624175
 }
 ```
-
-
-## JSON format for posting a job
-
-The format for posting a job is illustrated in the following example. The job script entry is optional, all other fields are required and cause a 400 error if missing.
-
-```json
+Supported responses:
+* Code `200`: Job resource updated
+Response body (application/json):
+```
 {
-   "job_script" : "#!/bin/bash -l\n#\n# allocate 16 nodes (64 CPUs) for 6 hours\n#PBS -l nodes=16:ppn=4,walltime=06:00:00\n#\n# job name \n#PBS -N Sparsejob_33\n#\n# stdout and stderr files\n#PBS -o job33.out -e job33.err\n#\n# first non-empty non-comment line ends PBS options\n\n# jobs always start in $HOME -\n# change to a temporary job directory on $FASTTMP\nmkdir ${FASTTMP}/$PBS_JOBID\ncd ${FASTTMP}/$PBS_JOBID\n# copy input file from location where job was submitted\ncp ${PBS_O_WORKDIR}/inputfile .\n\n# run\nmpirun ${HOME}/bin/a.out -i inputfile -o outputfile\n\n# save output on parallel file system\nmkdir -p ${FASTTMP}/output/$PBS_JOBID\ncp outputfile ${FASTTMP}/output/$PBS_JOBID\ncd \n# get rid of the temporary job dir\nrm -rf ${FASTTMP}/$PBS_JOBID\n",
-   "cluster_id" : "emmy",
-   "job_id" : "896323.eadm",
-   "tags" : [
-      "application:Gromacs",
-      "project:CH234",
-   ],
-   "nodes" : [
-      "e1102",
-      "e1108",
-      "e1111",
-      "e1114",
-      "e1115"
-   ],
-   "user_id" : "ihhh211",
-   "start_time" : "1520974146"
+  "jobId": "string",
+  "stopTime": 0,
+  "job": "string"
 }
 ```
+
+* Code `400`: Invalid input
+* Code `404`: Resource not found
+* Code `422`: Unprocessable entity
 
 ## Example script
 
