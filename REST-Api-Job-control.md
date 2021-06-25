@@ -18,19 +18,15 @@ Api keys can be created in the configuration panel and are associated with a use
 Example request body (application/json):
 ```
 {
-  "jobId": "string",
-  "userId": "string",
-  "clusterId": "string",
-  "numNodes": 0,
-  "startTime": 0,
-  "duration": 0,
-  "nodeList": "string",
+  "jobId": "12323134",
+  "userId": "user34",
+  "clusterId": "titan",
+  "numNodes": 2,
+  "startTime": 1624624175,
+  "nodeList": "e1234|e4356",
   "isRunning": true,
-  "jobScript": "string",
-  "projectId": "noProject",
-  "tags": [
-    "string"
-  ]
+  "jobScript": "optional",
+  "projectId": "llg34"
 }
 ```
 
@@ -40,19 +36,13 @@ Response body (application/json):
 ```
 {
   "id": 0,
-  "jobId": "string",
-  "userId": "string",
-  "clusterId": "string",
-  "numNodes": 0,
-  "startTime": 0,
+  "jobId": "12323134",
+  "userId": "user34",
+  "clusterId": "titan",
+  "numNodes": 2,
+  "startTime": 1624624175,
   "duration": 0,
-  "nodeList": "string",
-  "tags": [
-    {
-      "name": "string",
-      "type": "string"
-    }
-  ]
+  "nodeList": "e1234|e4356",
 }
 ```
 
