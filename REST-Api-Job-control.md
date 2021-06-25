@@ -49,6 +49,18 @@ Response body (application/json):
 * Code `400`: Invalid input
 * Code `422`: Unprocessable entity
 
+Schema for Job payload:
+```
+jobId	  integer  The jobId of this job. Required.
+userId 	  string   The userId for this job. Required.
+clusterId string   The cluster on which the job was executed. Required.
+numNodes  integer  The number of nodes used by the job. Required.
+startTime integer  When the job was started. Unix epoch time in seconds. Required.
+nodeList  string   The node list of the job. Nodes are separated by | character. Required.
+isRunning boolean. Job is currently running. Required.
+jobScript string nullable: true The job script of the job. Optional.
+projectId string   Project Id of Job. Optional.
+
 ### Stop job
 
 * `[PATCH]  /api/jobs/stop_job/{JobId}`: Stop the job. The stop time of the job is specified as request body in unix epoch time.
@@ -65,7 +77,7 @@ Response body (application/json):
 ```
 {
   "jobId": "string",
-  "stopTime": 0,
+  "stopTime": 1624624175,
   "job": "string"
 }
 ```
