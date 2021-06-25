@@ -77,7 +77,7 @@ Supported responses:
 Response body (application/json):
 ```
 {
-  "jobId": "string",
+  "jobId": 12323134,
   "stopTime": 1624624175,
   "job": "string"
 }
