@@ -33,15 +33,15 @@ Example request body (application/json):
 
 Schema for Job payload:
 ```
-jobId	  integer  The jobId of this job. Required.
-userId 	  string   The userId for this job. Required.
-clusterId string   The cluster on which the job was executed. Required.
-numNodes  integer  The number of nodes used by the job. Required.
-startTime integer  When the job was started. Unix epoch time in seconds. Required.
-nodeList  string   The node list of the job. Nodes are separated by | character. Required.
-isRunning boolean. Job is currently running. Required.
-jobScript string nullable: true The job script of the job. Optional.
-projectId string   Project Id of Job. Optional.
+jobId	  integer  The jobId of this job. REQUIRED
+userId 	  string   The userId for this job. REQUIRED
+clusterId string   The cluster on which the job was executed. REQUIRED
+numNodes  integer  The number of nodes used by the job. REQUIRED
+startTime integer  When the job was started. Unix epoch time in seconds. REQUIRED
+nodeList  string   The node list of the job. Nodes are separated by | character. REQUIRED
+isRunning boolean. Job is currently running. REQUIRED
+jobScript string nullable: true The job script of the job. Optional
+projectId string   Project Id of Job. Optional
 ```
 
 Supported responses:
