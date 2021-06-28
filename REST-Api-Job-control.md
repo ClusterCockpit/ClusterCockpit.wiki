@@ -1,20 +1,20 @@
-ClusterCockpit offers a REST Api to add jobs data.
+ClusterCockpit offers a REST Api to add information on jobs.
 In the `develop` branch a API documentation and web-based API test interface is available at http://localhost/api/docs.
 
 ## Authentication
-The Api is secured using generated Api keys. The api key is set in the request header 'apikey'. For correct function of the endpoint the client has to correctly setup the format negotiation in the header of the request. The following header entries must be set (using an example apikey):
+The Api is secured using Api keys. The Api key is set in the request header 'apikey'. For correct function of the endpoint the client has to correctly setup the format negotiation in the header of the request. The following header entries must be set (using an example apikey):
 
 * `Accept=application/json`
 * `Content-Type=application/json`
 * `apikey=3b8b63207da9ec584a3ba15e8a1698e471c1642c`
 
-Api keys can be created in the configuration panel and are associated with a user. It is recommended to create a dedicated API use that has just the API role.
+Api keys can be created in the admin configuration view and are associated with a user. It is recommended to create a dedicated API user that has just the API role.
 
 ## REST API for Job meta information
 
 ### Start job
 
-`[POST]  /api/jobs/start_job/`: Create a new job entry. All job parameters are specified as  json+ld payload. 
+`[POST]  /api/jobs/start_job/`: Create a new job entry. All job parameters are specified as  json payload. 
 
 Example request body (application/json):
 ```
@@ -29,6 +29,19 @@ Example request body (application/json):
   "jobScript": "optional",
   "projectId": "llg34"
 }
+```
+
+Schema for Job payload:
+```
+jobId	  integer  The jobId of this job. Required.
+userId 	  string   The userId for this job. Required.
+clusterId string   The cluster on which the job was executed. Required.
+numNodes  integer  The number of nodes used by the job. Required.
+startTime integer  When the job was started. Unix epoch time in seconds. Required.
+nodeList  string   The node list of the job. Nodes are separated by | character. Required.
+isRunning boolean. Job is currently running. Required.
+jobScript string nullable: true The job script of the job. Optional.
+projectId string   Project Id of Job. Optional.
 ```
 
 Supported responses:
@@ -50,22 +63,9 @@ Response body (application/json):
 * Code `400`: Invalid input
 * Code `422`: Unprocessable entity
 
-Schema for Job payload:
-```
-jobId	  integer  The jobId of this job. Required.
-userId 	  string   The userId for this job. Required.
-clusterId string   The cluster on which the job was executed. Required.
-numNodes  integer  The number of nodes used by the job. Required.
-startTime integer  When the job was started. Unix epoch time in seconds. Required.
-nodeList  string   The node list of the job. Nodes are separated by | character. Required.
-isRunning boolean. Job is currently running. Required.
-jobScript string nullable: true The job script of the job. Optional.
-projectId string   Project Id of Job. Optional.
-```
-
 ### Stop job
 
-* `[PATCH]  /api/jobs/stop_job/{JobId}`: Stop the job. The stop time of the job is specified as request body in unix epoch time.
+* `[PATCH]  /api/jobs/stop_job/{JobId}`: Stop a running job. The stop time of the job is specified as request body in unix epoch time seconds.
 
 Example request body (application/merge-patch+json):
 ```
@@ -73,6 +73,12 @@ Example request body (application/merge-patch+json):
   "stopTime": 1624624175
 }
 ```
+
+Schema for payload:
+```
+stopTime integer   When the job stopped in Unix epoch time seconds. Required.
+```
+
 Supported responses:
 * Code `200`: Job resource updated
 Response body (application/json):
@@ -88,13 +94,14 @@ Response body (application/json):
 * Code `404`: Resource not found
 * Code `422`: Unprocessable entity
 
+
+
 ## Example script
 
 Below is a simple example perl script illustrating how to use the REST Api.
 
 ```perl
 #!/usr/bin/env perl
-use v5.10;
 use strict;
 use warnings;
 
