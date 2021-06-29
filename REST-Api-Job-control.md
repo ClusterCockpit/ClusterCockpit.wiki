@@ -2,11 +2,11 @@ ClusterCockpit offers a REST Api to add information on jobs.
 In the `develop` branch a API documentation and web-based API test interface is available at http://localhost/api/docs.
 
 ## Authentication
-The Api is secured using Api keys. The Api key is set in the request header 'apikey'. For correct function of the endpoint the client has to correctly setup the format negotiation in the header of the request. The following header entries must be set (using an example apikey):
+The Api is secured using Api keys. The Api key is set in the request header 'X-AUTH-TOKEN'. For correct function of the endpoint the client has to correctly setup the format negotiation in the header of the request. The following header entries must be set (using an example apikey):
 
 * `Accept=application/json`
 * `Content-Type=application/json`
-* `apikey=3b8b63207da9ec584a3ba15e8a1698e471c1642c`
+* `X-AUTH-TOKEN=3b8b63207da9ec584a3ba15e8a1698e471c1642c`
 
 Api keys can be created in the admin configuration view and are associated with a user. It is recommended to create a dedicated API user that has just the API role.
 
@@ -102,6 +102,7 @@ $ curl -X 'POST' \
   'http://monitoring.localhost/api/jobs/start_job/' \
   -H 'accept: application/ld+json' \
   -H 'Content-Type: application/json' \
+  -H 'X-AUTH-TOKEN: 9ecb0c2bcc2b174d19c7140e252fd01fa2e20d4a' \
   -d '{
   "jobId": 32423436,
   "userId": "unrz254",
