@@ -94,7 +94,26 @@ Response body (application/json):
 * Code `404`: Resource not found
 * Code `422`: Unprocessable entity
 
+## Example requests
 
+Start job:
+```
+$ curl -X 'POST' \
+  'http://monitoring.localhost/api/jobs/start_job/' \
+  -H 'accept: application/ld+json' \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "jobId": 32423436,
+  "userId": "unrz254",
+  "clusterId": "emmy",
+  "numNodes": 2,
+  "startTime": 1619185876 ,
+  "nodeList": "e2345|e2324",
+  "isRunning": true,
+  "jobScript": "string",
+  "projectId": "noProject"
+}'
+```
 
 ## Example script
 
