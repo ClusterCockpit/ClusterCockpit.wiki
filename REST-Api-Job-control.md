@@ -65,7 +65,7 @@ Response body (application/json):
 
 ### Stop job
 
-* `[PATCH]  /api/jobs/stop_job/{JobId}`: Stop a running job. The stop time of the job is specified as request body in unix epoch time seconds.
+* `[PATCH]  /api/jobs/stop_job/{JobId}`: Stop a running job. The JobId can be either the batch system <jobId>, or <clusterId>-<jobID>, or <clusterId>-<jobId>-<startTime>, where jobId . The stop time of the job is specified as request body in unix epoch time seconds.
 
 Example request body (application/merge-patch+json):
 ```
@@ -96,7 +96,7 @@ Response body (application/json):
 
 ## Example requests
 
-Start job:
+### Start job
 ```
 $ curl -X 'POST' \
   'http://monitoring.localhost/api/jobs/start_job/' \
@@ -113,6 +113,18 @@ $ curl -X 'POST' \
   "isRunning": true,
   "jobScript": "string",
   "projectId": "noProject"
+}'
+```
+
+### Stop job
+```
+curl -X 'PATCH' \
+  'http://monitoring.localhost/api/jobs/stop_job/32423436' \
+  -H 'accept: application/json' \
+  -H 'Content-Type: application/merge-patch+json' \
+  -H 'X-AUTH-TOKEN: 9ecb0c2bcc2b174d19c7140e252fd01fa2e20d4a' \
+  -d '{
+  "stopTime": 1619189876
 }'
 ```
 
@@ -141,18 +153,18 @@ sub fetchJob
 }
 
 my $jobID = shift;
-my $CMD = shift or die "Usage: $0 [start|stop <jobKey>]\n";
-my $jobKey;
+my $CMD = shift or die "Usage: $0 [start|stop <jobId>]\n";
+my $jobId;
 
 if ( $CMD eq 'stop' ){
-    $jobKey = shift or die "Usage: $0 stop <jobKey>\n";
+    $jobId = shift or die "Usage: $0 stop <jobId>\n";
 }
 
 my $client = REST::Client->new();
 $client->setHost($HOST);
 $client->addHeader('Accept', 'application/json');
 $client->addHeader('Content-Type', 'application/json');
-$client->addHeader('apikey', $APIKEY);
+$client->addHeader('X-AUTH-TOKEN', $APIKEY);
 
 my $jobInfo = fetchJob($jobID);
 my $json = JSON->new->allow_nonref;
@@ -161,10 +173,10 @@ if ( $CMD eq 'start' ){
     # Optional: Also add jobScript, adopt this to your environment
     $jobInfo->{'job_script'} = read_file("./$jobID/qsub.sh");
     my $json_content = $json->encode( $jobInfo );
-    $client->POST('/api/jobs', $json_content);
+    $client->POST('/api/jobs/start_job/', $json_content);
 
 } elsif ( $CMD eq 'stop' ) {
-    $client->PATCH("/api/jobs/$jobKey?stop_time=$jobInfo->{stop_time}");
+    $client->PATCH("/api/jobs/stop_job/$jobId", '{"stopTime": }');
 } else {
     die "ERROR: Unsupported command!\n";
 }
