@@ -83,7 +83,7 @@ Within each of those cluster directories create a file named `cluster.json` incl
             "measurement": "data"
         },
        {
-            "name": "ib_bw",
+            "name": "net_bw",
             "unit": "GB/s",
             "sampletime": 60,
             "peak": 40,
@@ -93,7 +93,7 @@ Within each of those cluster directories create a file named `cluster.json` incl
             "measurement": "data"
         },
         {
-            "name": "lustre_bw",
+            "name": "file_bw",
             "unit": "GB/s",
             "sampletime": 60,
             "peak": 40,
