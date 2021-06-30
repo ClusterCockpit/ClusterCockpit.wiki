@@ -1,55 +1,126 @@
-It is assumed you are in the default view of the JobMonitoring app.
+ClusterCockpit uses a file based job archive. The cluster configuration is part of this job archive.
+The job archive is located at `./var/job-archive`. Create directories named after your clusters.
+Within each of those cluster directories create a file named `cluster.json` including the following information (this is on the example of our emmy cluster):
+``` json
+{
+    "clusterID": "emmy",
+    "processorType": "Intel IvyBridge",
+    "socketsPerNode": 2,
+    "coresPerSocket": 10,
+    "threadsPerCore": 2,
+    "flopRateScalar": 44,
+    "flopRateSimd": 704,
+    "memoryBandwidth": 80,
+    "metricConfig" : [
+        {
+            "name": "cpu_load",
+            "unit": "load",
+            "sampletime": 60,
+            "peak": 40,
+            "normal": 20,
+            "caution": 15,
+            "alert": 10,
+            "measurement": "data"
+        },
+        {
+            "name": "mem_used",
+            "unit": "GB",
+            "sampletime": 60,
+            "peak": 64,
+            "normal": 20,
+            "caution": 40,
+            "alert": 55,
+            "measurement": "data"
+        },
+        {
+            "name": "flops_any",
+            "unit": "GF/s",
+            "sampletime": 60,
+            "peak": 704,
+            "normal": 100,
+            "caution": 20,
+            "alert": 2,
+            "measurement": "data"
+        },
+        {
+            "name": "flops_sp",
+            "unit": "GF/s",
+            "sampletime": 60,
+            "peak": 704,
+            "normal": 100,
+            "caution": 20,
+            "alert": 2,
+            "measurement": "data"
+        },
+       {
+            "name": "flops_dp",
+            "unit": "GF/s",
+            "sampletime": 60,
+            "peak": 350,
+            "normal": 50,
+            "caution": 10,
+            "alert": 2,
+            "measurement": "data"
+        },
+        {
+            "name": "mem_bw",
+            "unit": "GB/s",
+            "sampletime": 60,
+            "peak": 80,
+            "normal": 30,
+            "caution": 10,
+            "alert": 5,
+            "measurement": "data"
+        },
+        {
+            "name": "clock",
+            "unit": "MHz",
+            "sampletime": 60,
+            "peak": 80,
+            "normal": 30,
+            "caution": 10,
+            "alert": 5,
+            "measurement": "data"
+        },
+       {
+            "name": "ib_bw",
+            "unit": "GB/s",
+            "sampletime": 60,
+            "peak": 40,
+            "normal": 20,
+            "caution": 15,
+            "alert": 10,
+            "measurement": "data"
+        },
+        {
+            "name": "lustre_bw",
+            "unit": "GB/s",
+            "sampletime": 60,
+            "peak": 40,
+            "normal": 20,
+            "caution": 15,
+            "alert": 10,
+            "measurement": "data"
+        }
+  ]
+}
+```
 
-## Add cluster
+At a bare minimum the following metrics have to be available:
+* `flops_any`: This is a flop rate metric with DP flops scaled up to SP flops
+* `mem_bw`: Main memory bandwidth
+* `cpu_load`: The load on the node
+* `net_bw`: Some metric for your main communication network
+* `file_bw`: Some metric for parallel file IO
 
-The first step is to add a cluster to your setup:
-1. Press on the Settings entry in the top menu. You should see the Configuration view now.
-2. Press the + button besides the Clusters entry (lowest item) in the left sidebar. You should see the Create Cluster form now.
-3. A Cluster in ClusterCockpit is a collection of homogeneous nodes. Fill out the following form fields:
-* **Name**: The name of your cluster (string without spaces)
-* **Cores per node**: How many cores per node are in one node (integer). This value is used to calculate coreHours statistics.
-* **Flop rate scalar**: Node level flop rate for scalar non-simd code (integer, Unit GF/s). Needed for roofline plots.
-* **Flop rate simd**: Node level flop rate for vectorized simd code (integer, Unit GF/s). Needed for roofline plots.
-* **Memory bandwidth**: Node level maximum memory bandwidth (integer, Unit GB/s). Needed for roofline plots.
-* **Node list**: You can upload a file to import the node list for your cluster. Supported is the output of `pbsnodes -a` for systems using a pbs based scheduler or `sinfo -N -l` for slurm based systems. Pipe the output of those commands into a file and upload the text file.
-4. Finally press _Save changes_. You should see the list of configured clusters next.
-5. Now press the green edit button for the cluster just created. You should see the same form with the values you just entered.
-6. Next you need to setup the metric lists for the following views:
-* **list**: Metrics shown in job lists
-* **view**: Metrics shown in a single job view
-* **stat**: Metrics shown in the node statistics table
-* **sort**: Metrics you want to use as sortable columns in job lists
+Explanation of the metric attributes:
+* `name`: The metric must be accessible in your metric store (e.g. InfluxDB) under this label
+* `unit`: The unit of your metric. Scale your metrics to a unit that is suitable for display
+* `sampletime`: The frequency at which the metric is measured and stored
+* `peak`: Threshold for the peak value of this metric on this system
+* `normal`: Threshold for a value that is regarded as average of this metric among various applications on this system
+* `caution`: Threshold for a value of this metric that requires attention on this system
+* `alert`: Threshold for a value of this metric that is very low (or high) and indicates a pathological behaviour of a job on this system
+* `measurement`:  Configuration of the InfluxDB measurement where this metric is stored. Specific to InfluxDB metric backend.
 
-## Setup metric lists
-
-Every list **must** at least contain the metrics `flops_any` and `mem_bw`, where `flops_any` are accumulated flops with DP flop rates upscaled to SP flop rates.
-
-We recommend to use the following six metrics for **list**. All metrics are for node level. Support for single core metrics will be added in a future release:
-* `cpu_load`: avg load
-* `mem_used`: memory capacity used
-* `mem_bw`: memory bandwidth
-* `flops_any`: flop rate with DP flops scaled up to SP flops
-* `ib_bw`: total infiniband/omnipath bandwidth
-* `lustre_bw`: total lustre filesystem bandwidth
-
-## Add metric to metric list
-
-To add a metric to a list you need to:
-
-1. Press the _Add new entry_ button below list.
-2. Fill out all form fields:
-* **Position**: At which position should the metric be displayed within the list
-* **Slot**: (deprecated) Slot in MySQL metric table. Will be removed in future release. Enter 0 if using InfluxDB as metric backend.
-* **Measurement**: The measurement in which the metric is stored in InfluxDB. (string)
-* **Name**: The name of the metric. This has to be the field name of the metric in InfluxDB. (string)
-* **Unit**: The unit as string. Used in plot axis labels. (string)
-* **Scale**: A scaling factor if the metric is stored in another unit. (float)
-* **Peak**: Highest value possible for this metric. (float)
-* **Normal**: Threshold indicating that a value above it is regarded as good. (float)
-* **Caution**: Threshold indicating that a value below is regarded as acceptable but not good. (float)
-* **Alert**: Threshold indicating that a value below is regarded as not acceptable. (float)
-3. Press the green _Append_ button.
-4. When finished with editing the metric lists you have to upload the changes to the server by pressing the green _Save changes_ button at the top. **Otherwise your changes will be lost!** 
-
-The threshold values (peak, normal, caution and alert) are used for the severity calculation, automated tagging scripts and background coloring of plots (yellow for job avg value below caution and red for job avg value below alert).
-
+You may add more attributes required in your specific metric backend. 
