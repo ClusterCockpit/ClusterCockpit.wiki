@@ -106,7 +106,7 @@ Within each of those cluster directories create a file named `cluster.json` incl
 }
 ```
 
-At a bare minimum the following metrics have to be available:
+At a bare minimum the following metrics should be available:
 * `flops_any`: This is a flop rate metric with DP flops scaled up to SP flops
 * `mem_bw`: Main memory bandwidth
 * `cpu_load`: The load on the node
