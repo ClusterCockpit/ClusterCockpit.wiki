@@ -6,7 +6,7 @@ ClusterCockpit requires the following configuration:
 * [[Cluster meta information|Datasource cluster]] including metric information
 * [[Legal texts and branding]] 
 
-And the following data Sources:
+And the following data sources:
 * [[Job meta information|REST-Api-Job-control]]
 * [[User data|Datasource user]] for ldap user login
 * [[Node metric data|Datasource metric]]
