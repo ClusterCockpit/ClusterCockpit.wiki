@@ -65,7 +65,7 @@ Response body (application/json):
 
 ### Stop job
 
-* `[PATCH]  /api/jobs/stop_job/{JobId}`: Stop a running job. The JobId can be either the batch system <jobId>, or <clusterId>-<jobID>, or <clusterId>-<jobId>-<startTime>, where jobId . The stop time of the job is specified as request body in unix epoch time seconds.
+* `[PATCH]  /api/jobs/stop_job/{JobId}`: Stop a running job. The JobId can be either the batch system `<jobId>`, or `<clusterId>-<jobID>`, or `<clusterId>-<jobId>-<startTime>`, where jobId is the integer id used by your batch system. The stop time of the job is specified as request body in unix epoch time seconds.
 
 Example request body (application/merge-patch+json):
 ```
