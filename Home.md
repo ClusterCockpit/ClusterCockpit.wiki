@@ -19,7 +19,7 @@ and the following data sources:
 * [[User data|Datasource user]] for ldap user login
 * [[Node metric data|Datasource metric]]
 
-Common tasks:
+## Common tasks
 * [[Create API token]] for REST API authentication.
 
 
