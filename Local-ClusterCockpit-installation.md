@@ -127,3 +127,98 @@ password:
 > GRANT WRITE ON "ClusterCockpit" TO "telegraf"
 
 ```
+
+The default caching backend is file system based cache. For production the use
+of [Redis](https://redis.io) as caching backend is recommended. Redis provides
+a simpler usage if using Apache as web server, provides a slighly better
+performance compared to a SSD based files system cache and is more scalable for
+heavy load. To enable redis as caching backend uncomment the following lines in
+`config/packages/framework.yaml`:
+
+```
+cache:
+    app: cache.adapter.redis
+```
+
+4. Configure Symfony access to MySQL and InfluxDB:
+
+Symfony uses the [Doctrine](https://www.doctrine-project.org) ORM for mapping
+PHP classes on  database tables. Database access for Doctrine is configured in
+the local only .env file. This file is not committed. You first need to copy
+the .env.dist file to .env and adopt it to your needs.
+
+To configure database backend credentials open the .env file in your project
+root and add the following lines (enter above username and password for the
+placeholders):
+
+```
+DATABASE_URL=mysql://<username>:<password>@127.0.0.1:3306/ClusterCockpit
+INFLUXDB_URL=influxdb://<username>:<password>@127.0.0.1:8086/ClusterCockpit
+```
+
+## Initialization
+
+1. Setup ClusterCockpit:
+
+It is recommended to install a recent composer locally as described
+[here](https://getcomposer.org/download/). All packages will be installed
+locally in the ClusterCockpit project tree.
+
+Install Symfony packages:
+
+```
+$ cd ClusterCockpit
+$ composer install
+```
+
+First create the database schema with:
+
+```
+$ php bin/console doctrine:schema:update --force
+```
+
+Use the following command to initialize database and create an admin user:
+
+```
+$ php bin/console  app:init
+```
+
+2. Sanity checks
+
+Check if database is setup correctly:
+```
+$ php bin/console doctrine:schema:validate
+```
+
+You can get a list of all configured routes (URLs) with:
+```
+$ php bin/console debug:router
+```
+
+3. Install and build frontend assets:
+```
+$ yarn install
+```
+Build assets once:
+```
+$ yarn encore dev
+```
+
+4. Start up local web server
+
+To start the web server with integrated Symfony profiler console run:
+```
+$ symfony server:start --no-tls
+```
+
+The web application can be accessed with any web browser on localhost port 8000.
+
+A log file is available in var/log/dev.log .
+
+## Setup
+
+Open the URL `http://localhost:8000` in a web browser. Click on the
+JobMonitoring button and login with the credentials of your admin user.
+
+Please refer to the [Wiki pages](https://github.com/ClusterCockpit/ClusterCockpit/wiki) how to setup a
+cluster and other required data sources.
