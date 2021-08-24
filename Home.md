@@ -10,7 +10,7 @@ If you prefer a local host installation you can find some information for a loca
 ClusterCockpit requires the following configuration:
 
 * [[Database initialisation]]
-* ClusterCockpit [[Configuration options]]
+* [[Symfony configuration]]
 * [[Cluster meta information|Datasource cluster]] including metric information
 * [[Legal texts and branding]] 
 
