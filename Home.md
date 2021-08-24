@@ -3,7 +3,7 @@
 We strongly recommend to use the [cc-docker setup](https://github.com/ClusterCockpit/cc-docker) for testing and development.
 There is also an example setup for using docker for a ClusterCockpit production environment including SSL encryption.
 
-If you prefer a local host installation you can find some information for a local ClusterCockpit installation [[here|Local ClusterCockpit installation]].
+If you prefer a native host installation you can find some information for a local ClusterCockpit installation [[here|Local ClusterCockpit installation]].
 
 ## Setup and Configuration
 
