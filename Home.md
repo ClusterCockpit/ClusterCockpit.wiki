@@ -11,7 +11,7 @@ ClusterCockpit requires the following configuration:
 
 * [[Database initialisation]]
 * [[Symfony configuration]]
-* [[Cluster meta information|Datasource cluster]] including metric information
+* [[Cluster meta information|Datasource cluster]] including metric configuration
 * [[Legal texts and branding]] 
 
 and the following data sources:
