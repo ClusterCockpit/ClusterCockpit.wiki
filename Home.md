@@ -53,7 +53,7 @@ Symfony applications are operated in so called environments. The `dev` environme
    ```
    $ composer install --no-scripts  --optimize-autoloader
    ```
-   Install Symfony packages for production:
+   Or install Symfony packages for production:
    ```
    $ composer install  --no-dev  --no-scripts  --optimize-autoloader
    ```
@@ -70,7 +70,7 @@ Symfony applications are operated in so called environments. The `dev` environme
    $ yarn encore dev
    ```
 
-   Build assets for production:
+   Or build assets for production:
    ```
    $ yarn encore production
    ```
