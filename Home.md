@@ -26,7 +26,7 @@ memory_limit = 1G
 ```
 Symfony requires the following PHP extension which are usually included in the standard PHP installation: curl, iconv, ldap, mysqli, pdo_mysql. Please refer to a Google search how to install PHP extensions on your OS if an extension is missing.
 
-### Install ClusterCockpit
+### Install ClusterCockpit outside docker
 
 Symfony applications are operated in so called environments. The `dev` environment is for development and testing and is usually used together with the builtin PHP web server listening on a local port. For production the environment should be switched from `dev` to `prod`. This enables performance optimisations and is usually used together with a web server, as e.g. Apache or Nginx. Below instructions apply to a development setup and are intended to be used by someone developing or testing ClusterCockpit.
 
