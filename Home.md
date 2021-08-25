@@ -6,13 +6,14 @@ There is also an example setup for using docker for a ClusterCockpit production 
 ### Dependencies
 To install and use ClusterCockpit the following dependencies have to be installed:
 
-PHP 8.0 or newer
-MySQL or MariaDB
-Composer - PHP package manager
-Yarn - Node package manager
-Symfony CLI - Symfony command line tool
-Optional: Apache or Nginx web server
-Optional: InfluxDB time series database
+* PHP 8.0 or newer
+* MySQL or MariaDB
+* Composer - PHP package manager
+* Yarn - Node package manager
+* Symfony CLI - Symfony command line tool
+* Optional: Apache or Nginx web server
+* Optional: InfluxDB time series database
+* Optional: Redis object store for caching
 
 ### Configure PHP
 
