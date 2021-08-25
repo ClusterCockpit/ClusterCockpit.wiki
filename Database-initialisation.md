@@ -46,7 +46,7 @@ Import a database dump that contains all required tables:
 $ mysql -uroot -proot < ClusterCockpit.sql
 ```
 
-You can download a SQL dump that contains the bare minimum [[./sql/ClusterCockpit.sql|here]].
+You can download a SQL dump that contains the bare minimum [[here|./sql/ClusterCockpit.sql]].
 There is one admin user preconfigured in this dump with credentials:
 ```
 username: admin
