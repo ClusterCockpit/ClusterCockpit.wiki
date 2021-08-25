@@ -28,3 +28,29 @@ The `DATABASE_URL` environment variable is assembled and set in `./php-fpm/Docke
 
 ## Database setup without cc-docker
 
+You have two options: Either setup and initialize the database from outside ClusterCockpit or by using Symfony commands.
+
+### Setup by hand
+
+Create database user and ClusterCockpit database either using e.g. PHPMyAdmin (is part of the cc-docker dev environement) or using the MySQL console (here for MySQL 5.7, replace `<username>` with a real username):
+```
+$ mysql -u root  -p
+$mysql> CREATE USER '<username>'@'localhost' IDENTIFIED BY 'mypass';
+$mysql> CREATE DATABASE ClusterCockpit CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+$mysql> GRANT ALL PRIVILEGES ON ClusterCockpit.* TO '<username>'@'localhost';
+$mysql> quit
+```
+
+Import a database dump that contains all required tables:
+```
+$ mysql -uroot -proot < ClusterCockpit.sql
+```
+
+You can download a SQL dump that contains the bare minimum [[./sql/ClusterCockpit.sql|here]].
+There is one admin user preconfigured in this dump with credentials:
+```
+username: admin
+password: AdminDev
+```
+
+
