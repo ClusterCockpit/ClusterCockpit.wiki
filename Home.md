@@ -45,37 +45,35 @@ Symfony applications are operated in so called environments. The `dev` environme
    [here](https://getcomposer.org/download/). All packages will be installed
    locally in the ClusterCockpit project tree.
 
-Change to ClusterCockpit directory:
-```
-$ cd ClusterCockpit
-```
-Install Symfony packages for development:
-
-```
-$ composer install --no-scripts  --optimize-autoloader
-```
-Install Symfony packages for production:
-
-```
-$ composer install  --no-dev  --no-scripts  --optimize-autoloader
-```
+   Change to ClusterCockpit directory:
+   ```
+   $ cd ClusterCockpit
+   ```
+   Install Symfony packages for development:
+   ```
+   $ composer install --no-scripts  --optimize-autoloader
+   ```
+   Install Symfony packages for production:
+   ```
+   $ composer install  --no-dev  --no-scripts  --optimize-autoloader
+   ```
 
 3. Install node dependencies and build frontend assets
 
-Install all node packages:
-```
-$ yarn install
-```
+   Install all node packages:
+   ```
+   $ yarn install
+   ```
 
-Build assets for development:
-```
-$ yarn encore dev
-```
+   Build assets for development:
+   ```
+   $ yarn encore dev
+   ```
 
-Build assets for production:
-```
-$ yarn encore production
-```
+   Build assets for production:
+   ```
+   $ yarn encore production
+   ```
 
 ## Setup and Configuration
 
