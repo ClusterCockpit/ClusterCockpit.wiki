@@ -31,19 +31,19 @@ Symfony requires the following PHP extension which are usually included in the s
 Symfony applications are operated in so called environments. The `dev` environment is for development and testing and is usually used together with the builtin PHP web server listening on a local port. For production the environment should be switched from `dev` to `prod`. This enables performance optimisations and is usually used together with a web server, as e.g. Apache or Nginx. Below instructions apply to a development setup and are intended to be used by someone developing or testing ClusterCockpit.
 
 1. Clone repository
-You may use
-```
-$ git clone git@github.com:ClusterCockpit/ClusterCockpit.git ClusterCockpit
-```
-or if you have a github account or you can use https:
-```
-$ git clone https://github.com/ClusterCockpit/ClusterCockpit.git ClusterCockpit
-```
+   You may use
+   ```
+   $ git clone git@github.com:ClusterCockpit/ClusterCockpit.git ClusterCockpit
+   ```
+   or if you have a github account or you can use https:
+   ```
+   $ git clone https://github.com/ClusterCockpit/ClusterCockpit.git ClusterCockpit
+   ```
 
 2. Install PHP dependencies
-It is recommended to install a recent composer locally as described
-[here](https://getcomposer.org/download/). All packages will be installed
-locally in the ClusterCockpit project tree.
+   It is recommended to install a recent composer locally as described
+   [here](https://getcomposer.org/download/). All packages will be installed
+   locally in the ClusterCockpit project tree.
 
 Change to ClusterCockpit directory:
 ```
