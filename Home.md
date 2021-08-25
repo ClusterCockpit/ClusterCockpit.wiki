@@ -40,7 +40,21 @@ Symfony applications are operated in so called environments. The `dev` environme
    $ git clone https://github.com/ClusterCockpit/ClusterCockpit.git
    ```
 
-2. Install PHP dependencies
+2. Setup environment
+   The following environment variables have to be set:
+   ```
+   APP_ENV=dev
+   APP_DEBUG=1
+   APP_SECRET=67d829bf61dc5f87a73fd814e2c9f629
+   DATABASE_URL=mysql://<MYSQL_USER>:<MYSQL_PASSWORD>@localhost:3306/ClusterCockpit
+   INFLUXDB_URL=http://locahost:8086
+   CORS_ALLOW_ORIGIN='^https?://(localhost|127\.0\.0\.1)(:[0-9]+)?$'
+   ```
+   On the command line Symfony supports to setup the environment based a local `.env` file.
+   You may copy the file `.env.dist` to `.env` and adopt it to your environment.
+   In production the environment is either set in the web server configuration or e.g. in a docker container.
+
+3. Install PHP dependencies
    It is recommended to install a recent composer locally as described
    [here](https://getcomposer.org/download/). All packages will be installed
    locally in the ClusterCockpit project tree.
@@ -58,7 +72,7 @@ Symfony applications are operated in so called environments. The `dev` environme
    $ composer install  --no-dev  --no-scripts  --optimize-autoloader
    ```
 
-3. Install node dependencies and build frontend assets
+4. Install node dependencies and build frontend assets
 
    Install all node packages:
    ```
