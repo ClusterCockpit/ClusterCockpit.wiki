@@ -39,6 +39,10 @@ Symfony applications are operated in so called environments. The `dev` environme
    ```
    $ git clone https://github.com/ClusterCockpit/ClusterCockpit.git
    ```
+   Change to ClusterCockpit directory:
+   ```
+   $ cd ClusterCockpit
+   ```
 
 2. Setup environment
    The following environment variables have to be set:
@@ -59,10 +63,6 @@ Symfony applications are operated in so called environments. The `dev` environme
    [here](https://getcomposer.org/download/). All packages will be installed
    locally in the ClusterCockpit project tree.
 
-   Change to ClusterCockpit directory:
-   ```
-   $ cd ClusterCockpit
-   ```
    Install Symfony packages for development:
    ```
    $ composer install --no-scripts  --optimize-autoloader
