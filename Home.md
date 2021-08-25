@@ -33,11 +33,11 @@ Symfony applications are operated in so called environments. The `dev` environme
 1. Clone repository
    You may use
    ```
-   $ git clone git@github.com:ClusterCockpit/ClusterCockpit.git ClusterCockpit
+   $ git clone git@github.com:ClusterCockpit/ClusterCockpit.git
    ```
    or if you have a github account or you can use https:
    ```
-   $ git clone https://github.com/ClusterCockpit/ClusterCockpit.git ClusterCockpit
+   $ git clone https://github.com/ClusterCockpit/ClusterCockpit.git
    ```
 
 2. Install PHP dependencies
