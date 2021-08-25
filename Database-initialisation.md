@@ -8,6 +8,7 @@ MySQL as well as MariaDB are supported, cc-docker currently uses MySQL 8.0.
         server_version: '8.0'
 ```
 for MySQL 8.0. The version must be specified as a quoted string. If you are running a MariaDB database, you must prefix the `server_version` value with mariadb- (e.g. server_version: `mariadb-10.4.14`).
+
 --------------------------------------------------------------------------------
 
 The syntax for `DATABASE_URL` is:
