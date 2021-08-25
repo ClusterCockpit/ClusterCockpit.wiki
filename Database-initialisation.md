@@ -43,7 +43,7 @@ $mysql> quit
 
 Import a database dump that contains all required tables:
 ```
-$ mysql -uroot -proot < ClusterCockpit.sql
+$ mysql -u<username> -p<password> < ClusterCockpit.sql
 ```
 
 You can download a SQL dump that contains the bare minimum [here](sql/ClusterCockpit.sql).
