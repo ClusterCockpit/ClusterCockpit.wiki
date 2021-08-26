@@ -105,6 +105,7 @@ and the following data sources:
 
 ## Common tasks
 * Investigate [[REST API Documentation]].
+* [[Add new user]]
 * [[Create API token]] for REST API authentication.
 
 
