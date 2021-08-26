@@ -104,6 +104,7 @@ and the following data sources:
 * [[Node metric data|Datasource metric]]
 
 ## Common tasks
+* Investigate [[REST API Documentation]].
 * [[Create API token]] for REST API authentication.
 
 
