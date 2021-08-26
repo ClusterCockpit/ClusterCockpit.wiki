@@ -54,8 +54,8 @@ Symfony applications are operated in so called environments. The `dev` environme
    INFLUXDB_URL=http://locahost:8086
    CORS_ALLOW_ORIGIN='^https?://(localhost|127\.0\.0\.1)(:[0-9]+)?$'
    ```
-   On the command line Symfony supports to setup the environment based a local `.env` file.
-   You may copy the file `.env.dist` to `.env` and adopt it to your environment.
+   On the command line Symfony supports to setup the environment based a local `.env` files.
+   Adopt and extend the existing .env file with a local .env.local file to your environment.
    In production the environment is either set in the web server configuration or e.g. in a docker container.
 
 3. Install PHP dependencies
