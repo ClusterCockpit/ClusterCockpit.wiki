@@ -29,6 +29,7 @@ The `DATABASE_URL` environment variable is assembled and set in `./php-fpm/Docke
 ## Database setup without cc-docker
 
 You have two options: Either setup and initialize the database from outside ClusterCockpit or by using Symfony commands.
+The latter is recommended if you are not familiar with SQL commands.
 
 ### Setup by hand
 
@@ -51,6 +52,16 @@ There is one admin user preconfigured in this dump with credentials:
 ```
 username: admin
 password: AdminDev
+```
+
+### Setup using Symfony commands
+
+Do not forget to configure the `server_version` option as described above.
+The user specified in `DATABASE_URL` has to be allowed to create databases.
+
+Then create the database with:
+```
+$ php bin/console doctrine:database:create
 ```
 
 
