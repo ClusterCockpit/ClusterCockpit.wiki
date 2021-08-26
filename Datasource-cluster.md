@@ -1,4 +1,5 @@
 ClusterCockpit uses a file based job archive. The cluster configuration is part of this job archive.
+It includes the metrics used for every cluster as well as the filter UI ranges.
 The job archive is located at `./var/job-archive`. Create directories named after your clusters.
 Within each of those cluster directories create a file named `cluster.json` including the following information (this is on the example of our emmy cluster):
 ``` json
@@ -102,7 +103,12 @@ Within each of those cluster directories create a file named `cluster.json` incl
             "alert": 10,
             "measurement": "data"
         }
-  ]
+  ],
+  "filterRanges": {
+     "numNodes": { "from": 1, "to": 32 },
+     "duration": { "from": 0, "to": 172800 },
+     "startTime": { "from": "2010-01-01T00:00:00Z", "to": null }
+  }
 }
 ```
 
@@ -123,4 +129,6 @@ Explanation of the metric attributes:
 * `alert`: Threshold for a value of this metric that is very low (or high) and indicates a pathological behaviour of a job on this system
 * `measurement`:  Configuration of the InfluxDB measurement where this metric is stored. Specific to InfluxDB metric backend.
 
-You may add more attributes required in your specific metric backend. 
+You may add more attributes required in your specific metric backend.
+
+Adjust the filter ranges to numbers that are applicable for your cluster. Note that this only affects the sliders, of course larger numbers can still be entered. 
