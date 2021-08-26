@@ -78,3 +78,9 @@ Load fixture data:
 ```
 $ php bin/console doctrine:fixtures:load
 ```
+
+There is one admin user preconfigured in this dump with credentials:
+```
+username: admin
+password: AdminDev
+```
