@@ -64,4 +64,17 @@ Then create the database with:
 $ php bin/console doctrine:database:create
 ```
 
+Create migration:
+```
+$ php bin/console make:migration
+```
 
+Execute migration to create tables:
+```
+$ php bin/console doctrine:migrations:migrate
+```
+
+Load fixture data:
+```
+$ php bin/console doctrine:fixtures:load
+```
