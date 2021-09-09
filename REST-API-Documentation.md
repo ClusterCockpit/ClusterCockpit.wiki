@@ -14,3 +14,7 @@ There are two REST Endpoints that are intended to be used from external:
 * `<BASEURL>/api/jobs_tags` - Tag management of batch jobs 
 
 An OpenAPI Schema file is available at `<BASEURL>/api/docs.json`.
+
+You find more details here:
+* [Adding jobs](REST-Api-Job-control) 
+* [Tag jobs](REST-Api-job-tagging)
