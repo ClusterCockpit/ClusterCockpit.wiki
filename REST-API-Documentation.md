@@ -16,5 +16,5 @@ There are two REST Endpoints that are intended to be used from external:
 An OpenAPI Schema file is available at `<BASEURL>/api/docs.json`.
 
 You find more details here:
-* [Adding jobs](REST-Api-Job-control) 
+* [Add jobs](REST-Api-Job-control) 
 * [Tag jobs](REST-Api-job-tagging)
