@@ -1,4 +1,4 @@
-The following Symfony configuration settings have be reviewed:
+The following Symfony configuration settings have to be reviewed:
 * Set the `server_version` option in `./config/packages/doctrine.yaml` to your specific SQL server. Default is
    
    ```
