@@ -34,7 +34,20 @@ curl -X 'PATCH' \
 
 ## Add a not yet existing tag
 
-To add a new tag use the endpoint `[POST] /api/job_tags`. Tags with identical type and name raise an error.
+To add a new tag use the endpoint `[POST] /api/job_tags`.
+Example:
+```
+curl -X 'POST' \
+  'http://localhost/api/job_tags' \
+  -H 'accept: application/ld+json' \
+  -H 'X-AUTH-TOKEN: 863ae06090602cbaef2d66b69d706953e50561b6' \
+  -H 'Content-Type: application/ld+json' \
+  -d '{
+  "name": "fileio-limited",
+  "type": "bottleneck"
+}'
+```
+Tags with identical type and name raise an error.
 The API also allows to already specify tagged jobs when creating the tag using the IRI syntax.
 
 To query existing tags use the endpoint `[GET] /api/job_tags`. Paging is disabled for this endpoint. You can filter for exact matches of one or multiple `name` and `type` matches.
