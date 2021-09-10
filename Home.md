@@ -97,6 +97,7 @@ ClusterCockpit requires the following configuration:
 * [[Symfony configuration]]
 * [[Cluster meta information|Datasource cluster]] including metric configuration
 * [[Legal texts and branding]] 
+* [[Ldap setup]] 
 
 and the following data sources:
 * [[Job meta information|REST-Api-Job-control]]
