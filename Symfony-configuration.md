@@ -21,4 +21,3 @@ The following Symfony configuration settings have to be reviewed:
    default_redis_provider: '%env(REDIS_URL)%'
    ```
    Options are `cache.adapter.redis` (the default), other possible adapters are documented [here](https://symfony.com/doc/current/components/cache.html#available-cache-adapters).
-* **Todo** Describe LDAP options
