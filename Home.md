@@ -93,6 +93,7 @@ Symfony applications are operated in so called environments. The `dev` environme
 
 ClusterCockpit requires the following configuration:
 
+* [[Environment variables]]
 * [[Database initialisation]]
 * [[Symfony configuration]]
 * [[Cluster meta information|Datasource cluster]] including metric configuration
