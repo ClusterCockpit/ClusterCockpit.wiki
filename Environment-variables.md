@@ -16,6 +16,8 @@ INFLUXDB_URL=http://cc-influxdb:${INFLUXDB_PORT}
 INFLUXDB_TOKEN=${INFLUXDB_ADMIN_TOKEN}. #for InfluxDB V2 client
 LDAP_PW=${LDAP_PASSWORD}
 DATABASE_URL=mysql://${MYSQL_USER}:${MYSQL_PASSWORD}@cc-db:3306/${MYSQL_DATABASE}
+APP_JWT_PRIV_KEY=<YOUR JWT PRIVATE KEY>
+APP_JWT_PUB_KEY=<YOUR JWT PUBLIC KEY>
 ```
 
 The authentication for the GraphQL API is done using JSON Web Tokens. This is done because JWTs allow stateless authentication
