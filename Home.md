@@ -45,15 +45,7 @@ Symfony applications are operated in so called environments. The `dev` environme
    ```
 
 2. Setup environment
-   The following environment variables have to be set:
-   ```
-   APP_ENV=dev
-   APP_DEBUG=1
-   APP_SECRET=67d829bf61dc5f87a73fd814e2c9f629
-   DATABASE_URL=mysql://<MYSQL_USER>:<MYSQL_PASSWORD>@localhost:3306/ClusterCockpit
-   INFLUXDB_URL=http://locahost:8086
-   CORS_ALLOW_ORIGIN='^https?://(localhost|127\.0\.0\.1)(:[0-9]+)?$'
-   ```
+   Please refer to [this](https://github.com/ClusterCockpit/ClusterCockpit/wiki/Environment-variables) documentation on which environment variables have to be set.
    On the command line Symfony supports to setup the environment based a local `.env` files.
    Adopt and extend the existing .env file with a local .env.local file to your environment.
    In production the environment is either set in the web server configuration or e.g. in a docker container.
