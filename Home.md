@@ -102,5 +102,7 @@ and the following data sources:
 * [[Add new user]]
 * [[Create API token]] for REST API authentication.
 
+## NOTICES
 
+* There exists a configuration option to anonymize user names for demo purposes. Please note that if you set this option to true the user links in the web frontend are broken!
 
