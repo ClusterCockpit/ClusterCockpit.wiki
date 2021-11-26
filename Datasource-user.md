@@ -44,26 +44,13 @@ php <FULL PATH>/ClusterCockpit/bin/console app:cron syncUsers >> <FULL PATH TO L
 
 ### Cron Inside Docker Container
 
-When using a dockerized setup for ClusterCockpit (e.g. cc-docker), it is recommended to set up the command as a cron job inside the container which holds the symfony tree for ClusterCockpit.
+When using a dockerized setup for ClusterCockpit (e.g. cc-docker), it is recommended to set up the command as a cron job inside the container which holds the symfony tree for ClusterCockpit. The containers backend network directly connects to the MySQL Database container, allowing for the `app:cron` command to work properly.
 
-In this example, the `php:8.0-fpm-alpine` container image is used, which already includes an installed (but inactive) cron daemon and the following folder structure in `/etc/periodic/`. Log into the running container by `docker exec -it php-fpm /bin/bash`, then enter:
-
-```
-bash-5.1# ls -la /etc/periodic/
-total 44
-drwxr-xr-x    1 root     root          4096 Nov 23 10:07 .
-drwxr-xr-x    1 root     root          4096 Nov 23 09:58 ..
-drwxr-xr-x    2 root     root          4096 Aug 27 11:05 15min
-drwxr-xr-x    1 root     root          4096 Nov 23 10:07 daily
-drwxr-xr-x    2 root     root          4096 Aug 27 11:05 hourly
-drwxr-xr-x    2 root     root          4096 Aug 27 11:05 monthly
-drwxr-xr-x    2 root     root          4096 Aug 27 11:05 weekly
+In this example, the `php:8.0-fpm-alpine` container image is used, which already includes an installed (but inactive) cron daemon. Log into the running container by `docker exec -it php-fpm /bin/bash`, then enter:
 
 ```
+$> crontab -e
 
-The crontable is as well already precofigured as (edit via `crontab -e`):
-
-```
 # do daily/weekly/monthly maintenance
 # min   hour    day     month   weekday command
 */15    *       *       *       *       run-parts /etc/periodic/15min
@@ -73,19 +60,24 @@ The crontable is as well already precofigured as (edit via `crontab -e`):
 0       5       1       *       *       run-parts /etc/periodic/monthly
 ```
 
-At this point you can either edit/add a crontab line calling the `app:cron` command directly (see above), or setup a "Runner"-Script, which has to be located inside the desired interval-folder (Recommended: `/etc/periodic/daily`), like this:
+Here, you can add a crontab line calling the `app:cron` command directly following the example above. `<FULL PATH>/ClusterCockpit` in this case is `/var/www/symfony/`. Finally, you have to start the daemon itself, calling `bash-5.1# crond` while logged into the container.
+
+### Automatic Cron Setup For Docker
+
+The former cron setup is not fully "dockerized" and would need to be repeated manually after container (or host) restarts. In order to solve this shortcoming, we add the cronjob to the crontab, and start the daemon, inside the `entrypoint.sh` of the container. 
+
+The following example adds a daily (2:00 am) job using the symfony default container path to the containers crontab - But only if it not already exists - and then starts the daemon:
 
 ```
-#!/bin/bash
-#Optional# echo "Start LDAP User Sync ..." >> /var/www/symfony/var/log/monitoring.log
-#Optional# date >> /var/www/symfony/var/log/monitoring.log
-php /var/www/symfony/bin/console app:cron syncUsers >> /var/www/symfony/var/log/monitoring.log  2>&1
+[other entrypoint.sh code]
+
+if ! crontab -l | grep -q "app:cron syncUsers"; then
+    (crontab -l; echo "0 2 * * * php /var/www/symfony/bin/console app:cron syncUsers >> /var/www/symfony/var/log/monitoring.log  2>&1" ) | crontab -
+fi
+
+crond
+
+exec "$@"
 ```
 
-Cron will execute `run-parts <Interval Folder>`, which in turn will execute all scripts inside the given folder. The script name has to follow a specific set of conventions, in short: No special characters, even for the file ending. Thus, our recommended name is `/etc/periodic/daily/runLdapSync`. For more detail, see https://manpages.ubuntu.com/manpages/bionic/en/man8/run-parts.8.html .
-
-Finally, you have to start the daemon itself, calling `bash-5.1# crond` while logged into the container. Do not forget to make the runner-script executable before.
-
-### Automatic Cron Setup
-
-[TBC]
+The added conditional prevents multiple cronjobs being added on repeated restarts of the container.
