@@ -81,3 +81,5 @@ exec "$@"
 ```
 
 The added conditional prevents multiple cronjobs being added on repeated restarts of the container.
+
+Alternatively, one can put this command in a script and use the preconfigured `/etc/periodic/*`-structure to execute it regularly. See, for example, `runLdapSync` in [cc-util](https://github.com/ClusterCockpit/cc-util). This repository also contains an [example setup](https://github.com/ClusterCockpit/cc-util#example-setup-with-cc-docker) of said script using cc-docker.
